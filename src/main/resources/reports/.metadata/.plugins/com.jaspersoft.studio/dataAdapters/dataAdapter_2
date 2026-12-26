@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><jsonDataAdapter class="net.sf.jasperreports.data.json.JsonDataAdapterImpl">
+	<name>datas</name>
+	<dataFile type="repositoryDataLocation">
+		<location>/Users/sakthii/Downloads/dataset1.json</location>
+	</dataFile>
+	<selectExpression>$</selectExpression>
+	<locale>en_IN</locale>
+	<timeZone>Asia/Kolkata</timeZone>
+	<useConnection>false</useConnection>
+	<language>json</language>
+</jsonDataAdapter>

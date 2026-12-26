@@ -1,0 +1,8 @@
+eclipse.preferences.version=1
+org.eclipse.jdt.core.classpathVariable.JRE_LIB=/Applications/Jaspersoft Studio 7.1.1.app/Contents/Eclipse/features/jdk.macosx.cocoa.aarch64.feature_21.0.13.1/eclipsetemurin_jdk/Contents/Home/lib/jrt-fs.jar
+org.eclipse.jdt.core.classpathVariable.JRE_SRC=/Applications/Jaspersoft Studio 7.1.1.app/Contents/Eclipse/features/jdk.macosx.cocoa.aarch64.feature_21.0.13.1/eclipsetemurin_jdk/Contents/Home/lib/src.zip
+org.eclipse.jdt.core.classpathVariable.JRE_SRCROOT=
+org.eclipse.jdt.core.compiler.codegen.targetPlatform=21
+org.eclipse.jdt.core.compiler.compliance=21
+org.eclipse.jdt.core.compiler.release=enabled
+org.eclipse.jdt.core.compiler.source=21

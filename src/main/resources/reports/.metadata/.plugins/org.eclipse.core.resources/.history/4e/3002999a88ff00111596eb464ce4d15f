@@ -1,0 +1,54 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="report_sheet_page2" language="java" dpi="72" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e7848cae-bfac-4b4f-a55a-5b3df2bba43b">
+	<dataset name="Dataset1" uuid="41d0d808-1160-4fc5-b454-2e4d1eacfc33">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="datas"/>
+		<query language="json"><![CDATA[dateTimeOfDispatch]]></query>
+		<field name="node" class="java.lang.String">
+			<description><![CDATA[.]]></description>
+			<property name="net.sf.jasperreports.json.field.expression" value="."/>
+		</field>
+		<group name="node">
+			<expression><![CDATA[$F{node}]]></expression>
+		</group>
+	</dataset>
+	<query language="sql"><![CDATA[]]></query>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="staticText" uuid="09708b81-e493-4693-a15d-95944cb22f46" x="-20" y="16" width="594" height="19" fontName="Arial Black" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[GOVERNMENT OF TAMIL NADU]]></text>
+		</element>
+		<element kind="staticText" uuid="4f472fc5-f0c3-42eb-9925-ff9f799e88e3" x="-20" y="31" width="594" height="30" fontName="Arial Black" fontSize="11.0" hTextAlign="Center">
+			<text><![CDATA[DEPARTMENT OF GEOLOGY AND MINING]]></text>
+		</element>
+		<element kind="staticText" uuid="72dd1b06-591d-4c53-846d-11ebb544b310" x="-20" y="44" width="599" height="30" fontName="Arial Black" hTextAlign="Center">
+			<text><![CDATA[O/o.DEPUTY DIRECTOR / ASSISTANT DIRECTOR]]></text>
+		</element>
+		<element kind="staticText" uuid="402de6c9-b8e3-4f56-a927-79ed7f7bbda7" x="239" y="58" width="100" height="30">
+			<text><![CDATA[(Original Slip)]]></text>
+		</element>
+		<element kind="image" uuid="c4ca229f-da67-49b0-8122-dbfe8865e3cf" x="30" y="28" width="49" height="49">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/mininglogo.png"]]></expression>
+		</element>
+		<element kind="image" uuid="552180a9-fb4a-48d2-8096-36ccd27f5208" x="470" y="25" width="49" height="49" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Middle" onErrorType="Blank">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA[$P{qrImage}]]></expression>
+		</element>
+	</title>
+	<pageFooter splitType="Stretch"/>
+	<summary height="634" splitType="Stretch">
+		<element kind="image" uuid="b2a4c5d6-e7f8-4901-a123-456789abcdef" x="180" y="19" width="203" height="210" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Top">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg_opacity.png"]]></expression>
+		</element>
+		<element kind="image" uuid="53ec61a7-8a10-4ac5-99e8-4cf7f009313b" x="180" y="391" width="203" height="210" scaleImage="FillFrame" hImageAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg_opacity.png"]]></expression>
+		</element>
+		<element kind="rectangle" uuid="96987241-1c99-4f44-9594-266e99787e9a" x="4" y="1" width="140" height="31"/>
+		<element kind="staticText" uuid="ce914b64-83d5-4c21-8b03-67261d56ac14" x="8" y="8" width="100" height="23">
+			<text><![CDATA[Lesse Id :]]></text>
+		</element>
+	</summary>
+</jasperReport>

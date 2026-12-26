@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <title>Dispatch Slip</title>
+
+    <style>
+
+        @page {
+           font-family: "Liberation Sans";
+            size: A4 portrait;
+            margin: 25px;
+        }
+
+ 
+.secondPageTable {
+    width: 90%;
+    margin: 12px auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    font-family: "Liberation Sans";
+    font-size: 11px;
+    color: #000;
+}
+
+.secondPageTable td {
+    border: 1px solid #000;
+    padding: 5px 7px;
+    vertical-align: top;
+    line-height: 1.25;
+    font-weight: 400;
+}
+
+.secondPageTable b {
+    font-weight: 700;
+}
+
+.secondPageTable .addressCell {
+    max-height: 170px;
+    line-height: 1.4;
+}
+
+.secondPageTable .signatureCell {
+    max-height: 55px;
+}
+
+
+    .bglogo2 {
+    position: absolute;
+    margin-top: 730px;
+    margin-left: 220px; 
+    opacity: 0.15;
+     width: 280px;
+    height: 300px;
+    z-index: -1;
+}
+
+        .dispmain{
+            font-family: "Liberation Sans";
+            font-size: 50px;
+            font-weight: bold;
+            margin-left: 40px;
+            transform: translateY(-40px);
+        }
+        .mainsubtext {
+    color: #3f67a7;
+    font-family: "Liberation Sans";
+    font-size: 16px;
+    display: inline-block;
+    transform: translate(160px, -40px);
+    white-space: nowrap;
+}
+
+.separator {
+    padding: 0 8px;
+}
+
+        body {
+            font-family: sans-serif;
+            font-size: 11px;
+            color: #222;
+        }
+
+        .page {
+            page-break-after: always;
+             page-break-inside: avoid;
+        }
+
+        .secondPageTable {
+    page-break-inside: avoid;
+}
+
+        .last-page {
+            page-break-after: auto;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 105px;
+        }
+
+       
+
+.mimalogo {
+    width: 70px;
+    height: 70px;
+    margin-left: 50px;
+}
+
+.companyName {
+    font-family: "Liberation Sans";
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.qrCodesmall {
+    position: absolute;
+    right: 60px;
+    width: 70px;
+    height: 70px;
+}
+
+        .qrCode{
+            margin-left: 1px;
+            transform: translateY(-38px);
+            width: 740px;
+        }
+
+        .title {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .warning {
+            border: 2px solid #b00000;
+            color: #b00000;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        h3 {
+            margin-top: 15px;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 7px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+            width: 35%;
+        }
+
+        .qr {
+            width: 110px;
+            height: 110px;
+        }
+
+        .signature {
+            width: 110px;
+            height: 35px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 9px;
+        }
+        .norcol{
+            width: 20px;
+        }
+        .governmentHeader {
+    width: 100%;
+    text-align: center;
+    font-family: "Liberation Sans";
+    display: block;
+    line-height: 1.5;
+}
+
+.governmentHeader span {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.governmentHeader span:last-child {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+/* ================= PAGE 2 ONLY ================= */
+
+.page2 {
+    position: relative;
+    page-break-after: always;
+    page-break-inside: avoid;
+    font-family: "Liberation Sans";
+    color: #000;
+}
+
+/* Header: logo | government title | QR */
+.page2 .companyHeader {
+    display: table;
+    width: 82%;
+    margin: 35px auto 8px auto;
+    table-layout: fixed;
+}
+
+.page2 .headerLogo,
+.page2 .headerTitle,
+.page2 .headerQr {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.page2 .headerLogo {
+    width: 25%;
+    text-align: left;
+}
+
+.page2 .headerTitle {
+    width: 50%;
+    text-align: center;
+}
+
+.page2 .headerQr {
+    width: 25%;
+    text-align: right;
+}
+
+.page2 .mimalogo {
+    width: 70px;
+    height: 70px;
+    margin: 0;
+}
+
+.page2 .qrCodesmall {
+    position: static;
+    width: 70px;
+    height: 70px;
+    display: inline-block;
+}
+
+.page2 .governmentHeader {
+    width: 100%;
+    text-align: center;
+    font-family: "Liberation Sans";
+    line-height: 1.25;
+}
+
+.page2 .governmentHeader span {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.page2 .governmentHeader span:first-child {
+    font-size: 18px;
+}
+
+.page2 .governmentHeader span:last-child {
+    font-size: 11px;
+    font-weight: normal;
+}
+
+
+/* PAGE 2 - ALLOW NATURAL CONTENT FLOW */
+
+/* Page 2 dynamic pagination */
+
+.page2 {
+    page-break-inside: auto !important;
+    page-break-after: always;
+     padding: 30px 50px 0 50px;
+    box-sizing: border-box;
+}
+
+.page2 .page2Content {
+    page-break-inside: auto !important;
+}
+
+.page2 .duplicateSlip {
+    page-break-inside: auto !important;
+    page-break-before: auto !important;
+    margin-top: 20px;
+}
+
+.page2 .duplicateSlip .secondPageTable {
+    page-break-inside: auto !important;
+}
+
+.page2 .duplicateSlip .secondPageTable tr {
+    page-break-inside: avoid !important;
+}
+
+
+/* Original table */
+.page2 .page2Content > .secondPageTable {
+    page-break-inside: avoid;
+}
+
+
+
+/* HSN and dispatch date */
+.page2 .page2Meta {
+    display: table;
+    width: 82%;
+    margin: 5px auto 2px auto;
+    font-size: 11px;
+    font-weight: normal;
+    table-layout: fixed;
+}
+
+.page2 .metaLeft,
+.page2 .metaRight {
+    display: table-cell;
+    width: 50%;
+}
+
+.page2 .metaRight {
+    text-align: right;
+}
+
+/* Page 2 background watermark */
+.page2 .bglogo {
+    position: absolute;
+    top: 145px;
+    margin: 0;
+   margin-left: 220px; 
+    width: 280px;
+    height: 300px;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.page2 .page2Content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Page 2 table */
+.page2 .secondPageTable {
+    width: 82%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: "Liberation Sans";
+    font-size: 11px;
+    color: #000;
+    page-break-inside: avoid;
+}
+
+.page2 .secondPageTable td {
+    border: 1px solid #000;
+    padding: 4px 6px;
+    vertical-align: top;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.page2 .secondPageTable b {
+    font-weight: 700;
+}
+
+.page2 .secondPageTable .addressCell {
+    max-height: 160px;
+    line-height: 1.3;
+}
+
+.page2 .secondPageTable .signatureCell {
+    max-height: 75px;
+}
+
+/* Prevent unwanted background fills */
+.page2 .secondPageTable td {
+    background: transparent;
+}
+
+
+.route-page {
+    page-break-before: always;
+    page-break-after: auto;
+    font-family: Arial, sans-serif;
+    background: white;
+    padding: 25px;
+}
+
+.route-header {
+    text-align: left;
+    font-size: 20px;
+    font-weight: bold;
+    color: #3f67a7;
+    margin-bottom: 8px;
+}
+
+.route-details {
+    font-size: 13px;
+    text-align: left;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.route-image-container {
+    width: 100%;
+    text-align: center;
+}
+
+.route-image {
+    width: 100%;
+    height: auto;
+}
+
+.route-legend {
+    margin-top: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.legend-start {
+    color: #35a76b;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.legend-end {
+    color: #dc4c56;
+    font-weight: bold;
+    margin-left: 20px;
+    margin-right: 5px;
+}
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+
+<div class="page page1">
+
+    <div class="header">
+        <img class="logo" th:src="${logo}" alt="Logo" />
+    </div>
+        <img class="mimalogo" th:src="${mimalogo}" alt="Logo" /> 
+        <span class="dispmain" th:text="${record.dispatchSlipNumber}"></span>
+       <div class="mainsubtext">
+    <span th:text="${record.mineCode}"></span>
+    <span class="separator"> | </span>
+
+    <span th:text="${record.travellingDate}"></span>
+    <span class="separator"> | </span>
+
+    <span th:text="${record.vehicleNumber}"></span>
+</div>
+        <img class="qrCode" th:src="${qrCode}" alt="qrCode" />
+
+</div>
+
+
+<!-- ================= PAGE 2 ================= -->
+
+<div class="page page2">
+
+    <img class="bglogo"
+         th:src="${bglogo}"
+         alt="Watermark" />
+
+         <img class="bglogo2"
+         th:src="${bglogo}"
+         alt="Watermark" />
+
+    <div class="page2Content">
+
+        <!-- HEADER -->
+        <div class="companyHeader">
+
+            <div class="headerLogo">
+                <img class="mimalogo"
+                     th:src="${mimalogo}"
+                     alt="Government Logo" />
+            </div>
+
+            <div class="headerTitle governmentHeader">
+                <span>GOVERNMENT OF TAMIL NADU</span>
+                <span>DEPARTMENT OF GEOLOGY AND MINING</span>
+                <span>O/o. DEPUTY DIRECTOR / ASSISTANT DIRECTOR</span>
+                <span>(Original Slip)</span>
+            </div>
+
+            <div class="headerQr">
+                <img class="qrCodesmall"
+                     th:src="${qrCode}"
+                     alt="QR Code" />
+            </div>
+
+        </div>
+
+        <!-- HSN AND DATE -->
+        <div class="page2Meta">
+
+            <div class="metaLeft">
+                HSN Code :
+                <b th:text="${record.hsnCode}"></b>
+            </div>
+
+            <div class="metaRight">
+                Date Time of Dispatch :
+                <b th:text="${record.dateTimeOfDispatch}"></b>
+            </div>
+
+        </div>
+
+       <div class="duplicateSlip">
+
+    <!-- Duplicate header stays here -->
+
+    <div class="page2Meta">
+        <!-- HSN and Date -->
+    </div>
+
+    <!-- SAME COMPLETE TABLE -->
+    <div th:replace="~{fragments/dispatch-table :: dispatchTable(${record})}">
+    </div>
+
+</div>
+
+    </div>
+
+
+<!-- DUPLICATE SLIP HEADER -->
+
+<div class="duplicateSlip">
+
+    <div class="companyHeader">
+
+        <div class="headerLogo">
+            <img class="mimalogo"
+                 th:src="${mimalogo}" />
+        </div>
+
+        <div class="headerTitle governmentHeader">
+            <span>GOVERNMENT OF TAMIL NADU</span>
+            <span>DEPARTMENT OF GEOLOGY AND MINING</span>
+            <span>O/o. DEPUTY DIRECTOR / ASSISTANT DIRECTOR</span>
+            <span>(Duplicate Slip)</span>
+        </div>
+
+        <div class="headerQr">
+            <img class="qrCodesmall"
+                 th:src="${qrCode}" />
+        </div>
+
+    </div>
+
+    <div class="page2Meta">
+        <div class="metaLeft">
+            HSN Code :
+            <b th:text="${record.hsnCode}"></b>
+        </div>
+
+        <div class="metaRight">
+            Date Time of Dispatch :
+            <b th:text="${record.dateTimeOfDispatch}"></b>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/dispatch-table :: dispatchTable(${record})}">
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- ================= PAGE 3 ================= -->
+
+<div class="page last-page">
+
+
+<!-- ROUTE MAP - LAST PAGE -->
+<div class="route-page">
+
+    <div class="route-header">
+        SELECTED ROUTE
+    </div>
+
+    <div class="route-details">
+        <span th:text="${record.dispatchSlipNumber}"></span>
+        &#160; | &#160;
+        <span th:text="${record.mineCode}"></span>
+        to
+        <span th:text="${record.destinationAddress}"></span>
+    </div>
+
+    <div class="route-image-container">
+       <img th:src="${routeMap}" class="route-image" alt="Selected Route" />
+    </div>
+
+    <div class="route-legend">
+
+        <span class="legend-start">S</span>
+        <span>Start (mine)</span>
+
+        <span class="legend-end">E</span>
+        <span>End (destination)</span>
+
+    </div>
+
+</div>
+
+   
+
+</div>
+
+</body>
+</html>

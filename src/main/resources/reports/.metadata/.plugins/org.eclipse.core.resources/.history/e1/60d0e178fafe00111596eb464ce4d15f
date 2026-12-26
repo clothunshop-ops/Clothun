@@ -1,0 +1,25 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="report_sheet" language="java" dpi="72" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2244f2b1-e30a-4fab-b919-566e53352ea0">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="datas"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<query language="JSON"><![CDATA[]]></query>
+	<background splitType="Stretch"/>
+	<title height="100" splitType="Stretch">
+		<element kind="image" uuid="f9bcb1b1-f4a7-481c-ba26-6b83ee5356f8" x="294" y="55" width="70" height="77">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg.svg"]]></expression>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="61" splitType="Stretch"/>
+	<detail>
+		<band height="460" splitType="Stretch">
+			<element kind="image" uuid="131ec30c-9a7e-40c5-a32f-633beba99320" x="20" y="-66" width="510" height="456" scaleImage="FillFrame">
+				<expression><![CDATA[$P{qrImage}]]></expression>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

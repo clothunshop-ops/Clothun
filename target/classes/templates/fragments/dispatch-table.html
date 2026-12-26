@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="dispatchTable(record)">
+
+    <table class="secondPageTable">
+
+        <colgroup>
+            <col style="width:25%;" />
+            <col style="width:25%;" />
+            <col style="width:25%;" />
+            <col style="width:25%;" />
+        </colgroup>
+
+        <tbody>
+
+            <!-- Row 1 -->
+            <tr>
+                <td><b>Lessee Id :</b>
+                    <span th:text="${record.leaseId}"></span>
+                </td>
+                <td><b>Minecode :</b>
+                    <span th:text="${record.mineCode}"></span>
+                </td>
+                <td><b>Lease Area Details</b></td>
+                <td></td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+                <td><b>Lessee Name and Address :</b></td>
+                <td th:text="${record.leaseNameAndAddress}"></td>
+                <td><b>District Name :</b></td>
+                <td th:text="${record.districtName}"></td>
+            </tr>
+
+            <!-- Address and Taluk -->
+            <tr>
+                <td rowspan="4" colspan="2" class="addressCell">
+                    <b>HO :</b>
+                    <div th:text="${record.headOfficeAddress}"></div>
+
+                    <br />
+
+                    <b>BO</b>
+                    <div th:text="${record.branchOfficeAddress}"></div>
+                </td>
+
+                <td><b>Taluk Name :</b></td>
+                <td th:text="${record.talukName}"></td>
+            </tr>
+
+            <tr>
+                <td><b>Village :</b></td>
+                <td th:text="${record.village}"></td>
+            </tr>
+
+            <tr>
+                <td><b>SF.No / Extent :</b></td>
+                <td>
+                    <span th:text="${record.surveyNumber}"></span>
+                    / <span th:text="${record.extent}"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td></td>
+            </tr>
+
+            <!-- Mineral Details -->
+            <tr>
+                <td>
+                    <b>Mineral Name :</b>
+                    <span th:text="${record.mineralName}"></span>
+                </td>
+                <td>
+                    <b>Bulk Permit No :</b>
+                    <span th:text="${record.bulkPermitNumber}"></span>
+                </td>
+                <td><b>Classification :</b></td>
+                <td th:text="${record.classification}"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <b>Order Ref :</b>
+                    <span th:text="${record.orderReference}"></span>
+                </td>
+                <td><b>Lease Period :</b></td>
+                <td th:text="${record.leasePeriod}"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>Dispatch Slip No :</b>
+                </td>
+                <td th:text="${record.dispatchSlipNumber}"></td>
+                <td><b>Within Tamil Nadu :</b></td>
+                <td th:text="${record.withinTamilNadu}"></td>
+            </tr>
+
+            <!-- Delivered To -->
+            <tr>
+                <td><b>Delivered To :</b></td>
+                <td colspan="3"
+                    th:text="${record.deliveredTo}"></td>
+            </tr>
+
+            <!-- Vehicle Details -->
+            <tr>
+                <td><b>Vehicle No :</b></td>
+                <td th:text="${record.vehicleNumber}"></td>
+                <td colspan="2"><b>Destination Address :</b></td>
+               
+            </tr>
+
+            <tr>
+                <td><b>Vehicle Type :</b></td>
+                <td th:text="${record.vehicleType}"></td>
+                 <td colspan="2" rowspan="4"
+                    th:text="${record.destinationAddress}"></td>
+            </tr>
+
+            <tr>
+                <td><b>Total Distance (in Kms) :</b></td>
+                <td th:text="${record.totalDistanceInKms}"></td>
+            </tr>
+
+            <!-- Travel Details -->
+            <tr>
+                <td><b>Travelling Date :</b></td>
+                <td th:text="${record.travellingDate}"></td>
+              
+            </tr>
+
+            <tr>
+                  <td><b>Required Time :</b></td>
+                <td th:text="${record.requiredTime}"></td>
+            </tr>
+
+            <!-- Driver Details -->
+            <tr>
+                <td><b>Quantity (in MT) :</b></td>
+                <td th:text="${record.quantityInMT}"></td>
+                <td><b>Driver Name :</b></td>
+                <td th:text="${record.driverName}"></td>
+            </tr>
+
+            <tr>
+                <td><b>Driver License No :</b></td>
+                <td th:text="${record.driverLicenseNumber}"></td>
+                <td><b>Via</b></td>
+                <td th:text="${record.via}"></td>
+            </tr>
+
+            <tr>
+                <td><b>Driver Phone No :</b></td>
+                <td th:text="${record.driverPhoneNumber}"></td>
+                <td><b>Lessee / Authorized Person Name :</b></td>
+                <td th:text="${record.lesseeAuthorizedPersonName}"></td>
+            </tr>
+
+            <!-- Signatures -->
+            <tr>
+                <td><b>Driver Signature :</b></td>
+                <td class="signatureCell"></td>
+                <td><b>Signature of AD / DD :</b></td>
+                <td class="signatureCell"> <img class="signature" th:src="${signature}" alt="signature" /></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

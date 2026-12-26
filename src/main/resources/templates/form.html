@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><title>Dispatch Register</title>
+  <style>
+    
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px 50px;
+    background: #f3f6fb;
+    color: #1e293b;
+}
+
+/* Main heading */
+h2 {
+    font-size: 27px;
+    font-weight: 750;
+    color: #172554;
+    margin-bottom: 28px;
+    letter-spacing: -0.6px;
+}
+
+h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 30px 0 18px;
+}
+
+/* Search section */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.search input {
+    width: 300px;
+}
+
+/* Form card */
+form[th\\:action="@{/save}"] {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
+
+/* Input grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+/* Labels */
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    height: 43px;
+    padding: 10px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:hover {
+    border-color: #94a3b8;
+}
+
+input:focus {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Buttons */
+button {
+    padding: 12px 23px;
+    margin-top: 24px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+/* History table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+td, th {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 13px 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #eff4ff;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+td {
+    color: #475569;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+td a {
+    color: #2563eb;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+/* Message */
+p {
+    color: #475569;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    body {
+        margin: 20px auto;
+        padding: 0 12px 30px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    form[th\\:action="@{/save}"] {
+        padding: 20px 15px;
+    }
+
+    .search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+  
+  function funSetAdd(){
+    const selectedOption = $("#mineCode").find("option:selected");
+
+        $("#mineAddress").val(
+            selectedOption.attr("data-address") || ""
+        );
+  }
+
+
+    function formatDateTime(value) {
+        if (!value) return "";
+
+        const [date, time] = value.split("T");
+        const [year, month, day] = date.split("-");
+        const [hours, minutes, seconds] = time.split(":");
+
+        let h = parseInt(hours);
+        const period = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+
+        return `${day}-${month}-${year} ${String(h).padStart(2, "0")}:${minutes}:${seconds || "00"} ${period}`;
+    }
+    
+$(document).ready(function () {
+    
+
+    const $picker = $('#dateTimeOfDispatchPicker');
+    const $hidden = $('#dateTimeOfDispatch');
+
+    const $travelPicker = $('#travellingDatePicker');
+    const $travelHidden = $('#travellingDate');
+
+    if (!$picker.length || !$hidden.length) {
+        return;
+    }
+
+    function setDefaultDispatchTime() {
+
+        let now = new Date();
+
+        // Add 15 minutes
+        now.setMinutes(now.getMinutes() + 15);
+
+   // Format YYYY-MM-DDTHH:mm:ss for datetime-local picker
+let formatted = new Date(
+    now.getTime() - now.getTimezoneOffset() * 60000
+).toISOString().slice(0, 19);
+
+$picker.val(formatted);
+
+// Hidden field gets your OLD format
+$hidden.val(formatDateTime(formatted));
+
+// Set travelling date to same value
+$travelPicker.val(formatted);
+$travelHidden.val(formatDateTime(formatted));
+    }
+
+    // On page load / refresh
+    setDefaultDispatchTime();
+
+    // On clicking dispatch date field
+    $picker.on('click', function () {
+        setDefaultDispatchTime();
+    });
+
+    // When dispatch date changes
+    $picker.on('change', function () {
+        const value = this.value;
+
+        $hidden.val(formatDateTime(value));
+
+    });
+
+    // When travelling date changes
+    $travelPicker.on('change', function () {
+        $travelHidden.val(formatDateTime(this.value));
+    });
+
+    const $requiredTime = $('#requiredTime');
+
+function calculateRequiredTime() {
+
+    const value = $picker.val();
+
+    if (!value) return;
+
+    const dispatchDate = new Date(value);
+
+    // Add 3 hours
+    const requiredDate = new Date(
+        dispatchDate.getTime() + (3 * 60 * 60 * 1000)
+    );
+
+    const day = String(requiredDate.getDate()).padStart(2, '0');
+    const month = String(requiredDate.getMonth() + 1).padStart(2, '0');
+    const year = requiredDate.getFullYear();
+
+    const time = requiredDate.toLocaleTimeString('en-IN', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+    }).toLowerCase();
+
+    $requiredTime.val(
+        `6 hr 43 mins (${day}-${month}-${year} ${time})`
+    );
+}
+
+// On page load
+calculateRequiredTime();
+
+// When dispatch date changes
+$picker.on('change', function () {
+    calculateRequiredTime();
+});
+
+    generateSlipNumber();
+
+});
+
+    function generateSlipNumber() {
+
+         const $slip = $('#dispatchSlipNumber');
+
+    if (!$slip.length) return;
+
+
+        let currentValue = $slip.val();
+
+        // Extract numeric portion
+        let prefix = currentValue.replace(/[0-9]/g, '');
+        let number = parseInt(currentValue.replace(/\D/g, ''), 10);
+
+        // Random increment between 1 and 60
+        let increment = Math.floor(Math.random() * 60) + 1;
+
+        let newNumber = number + increment;
+
+        // Preserve original number length
+        let formattedNumber = String(newNumber).padStart(
+            currentValue.replace(/\D/g, '').length, '0'
+        );
+
+        $slip.val(prefix + formattedNumber);
+    }
+
+function changeNumberDispatch(){
+    generateSlipNumber();
+}
+</script>
+</head>
+<body>
+  <h2>Internal Dispatch Register</h2>
+
+  <form class="search" th:action="@{/}" method="get">
+    <input name="phone" placeholder="Driver phone number" th:value="${phone}" required>
+    <button>Fetch previous data</button>
+  </form>
+  <p th:if="${message}" th:text="${message}"></p>
+
+  <!-- <div th:if="${history}">
+    <h3>Previous trips</h3>
+    <table>
+      <tr><th>Slip no.</th><th>Dispatched</th><th>Vehicle</th><th>Destination</th><th></th></tr>
+      <tr th:each="h : ${history}">
+        <td th:text="${h.dispatchSlipNumber}"></td>
+        <td th:text="${h.dateTimeOfDispatch}"></td>
+        <td th:text="${h.vehicleNumber}"></td>
+        <td th:text="${h.destinationAddress}"></td>
+        <td>
+          <a th:href="@{/records/{id}(id=${h.id})}">View</a>
+        </td>
+      </tr>
+    </table>
+  </div> -->
+
+  <h3>New entry</h3>
+
+<form th:action="@{/save}" th:object="${record}" method="post">
+    <div class="grid">
+
+        <div>
+            <label for="hsnCode">HSN Code</label>
+            <input type="text"
+       name="hsnCode"
+       id="hsnCode"
+       th:value="*{hsnCode}"
+       inputmode="numeric"
+       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+  <div>
+   <label for="dateTimeOfDispatchPicker">Date Time Of Dispatch</label>
+
+    <input type="datetime-local"
+           id="dateTimeOfDispatchPicker"
+           step="1"
+           required>
+
+    <input type="hidden"
+           name="dateTimeOfDispatch"
+           id="dateTimeOfDispatch"
+           th:value="*{dateTimeOfDispatch}">
+
+</div>
+
+        <div>
+            <label for="leaseId">Lease ID</label>
+            <input type="text" name="leaseId" id="leaseId" th:value="*{leaseId}">
+        </div>
+
+   <div>
+    <label for="mineCode">Mine Code</label>
+    <select onchange="funSetAdd()" name="mineCode" id="mineCode" th:field="*{mineCode}">
+        <option selected value="MDUN0122"
+                data-address="Vannivelampatti ,Madurai, Tamil Nadu">
+            MDUN0122
+        </option>
+
+        <option value="MDUN0123"
+                data-address="Another full mine address, Tamil Nadu">
+            MDUN0123
+        </option>
+    </select>
+</div>
+
+<input type="hidden1" id="mineAddress" name="mineAddress" value="Vannivelampatti ,Madurai, Tamil Nadu">
+
+        <div>
+            <label for="leaseNameAndAddress">Lease Name And Address</label>
+            <input type="text" name="leaseNameAndAddress" id="leaseNameAndAddress" th:value="*{leaseNameAndAddress}">
+        </div>
+
+        <div>
+            <label for="districtName">District Name</label>
+            <input type="text" name="districtName" id="districtName" th:value="*{districtName}">
+        </div>
+
+        <div>
+            <label for="headOfficeAddress">Head Office Address</label>
+            <input type="text" name="headOfficeAddress" id="headOfficeAddress" th:value="*{headOfficeAddress}">
+        </div>
+
+        <div>
+            <label for="talukName">Taluk Name</label>
+            <input type="text" name="talukName" id="talukName" th:value="*{talukName}">
+        </div>
+
+        <div>
+            <label for="branchOfficeAddress">Branch Office Address</label>
+            <input type="text" name="branchOfficeAddress" id="branchOfficeAddress" th:value="*{branchOfficeAddress}">
+        </div>
+
+        <div>
+            <label for="village">Village</label>
+            <input type="text" name="village" id="village" th:value="*{village}">
+        </div>
+
+        <div>
+            <label for="surveyNumber">Survey Number</label>
+            <input type="text" name="surveyNumber" id="surveyNumber" th:value="*{surveyNumber}">
+        </div>
+
+        <div>
+            <label for="extent">Extent</label>
+            <input type="text" name="extent" id="extent" th:value="*{extent}">
+        </div>
+
+        <div>
+            <label for="mineralName">Mineral Name</label>
+            <input type="text" name="mineralName" id="mineralName" th:value="*{mineralName}">
+        </div>
+
+        <div>
+            <label for="bulkPermitNumber">Bulk Permit Number</label>
+            <input type="text" name="bulkPermitNumber" id="bulkPermitNumber" th:value="*{bulkPermitNumber}">
+        </div>
+
+        <div>
+            <label for="classification">Classification</label>
+            <input type="text" name="classification" id="classification" th:value="*{classification}">
+        </div>
+
+        <div>
+            <label for="orderReference">Order Reference</label>
+            <input type="text" name="orderReference" id="orderReference" th:value="*{orderReference}">
+        </div>
+
+        <div>
+            <label for="leasePeriod">Lease Period</label>
+            <input type="text" name="leasePeriod" id="leasePeriod" th:value="*{leasePeriod}">
+        </div>
+
+        <div>
+            <label for="dispatchSlipNumber">Dispatch Slip Number</label>
+            <input type="text" onclick="changeNumberDispatch()" value="DISP000013591" name="dispatchSlipNumber" id="dispatchSlipNumber"  th:value="${record.dispatchSlipNumber != null ? record.dispatchSlipNumber : 'DISP000013568'}">
+        </div>
+
+        <div>
+            <label for="withinTamilNadu">Within Tamil Nadu</label>
+            <input type="text" name="withinTamilNadu" id="withinTamilNadu" th:value="*{withinTamilNadu}">
+        </div>
+
+        <div>
+            <label for="deliveredTo">Delivered To</label>
+            <input type="text" name="deliveredTo" id="deliveredTo" th:value="*{deliveredTo}">
+        </div>
+
+        <div>
+            <label for="vehicleType">Vehicle Type</label>
+            <input type="text" name="vehicleType" id="vehicleType" th:value="*{vehicleType}">
+        </div>
+
+       
+
+      <div>
+    <label for="travellingDatePicker">Travelling Date</label>
+
+    <input type="datetime-local"
+           id="travellingDatePicker"
+           step="1"
+           required>
+
+<input type="hidden" name="travellingDate" id="travellingDate"
+       th:value="*{travellingDate}">
+</div>
+
+        <div>
+            <label for="requiredTime">Required Time</label>
+            <input type="text" name="requiredTime" id="requiredTime" th:value="*{requiredTime}">
+        </div>
+
+        <div>
+            <label for="quantityInMT">Quantity In MT</label>
+            <input type="text" name="quantityInMT" id="quantityInMT" th:value="*{quantityInMT}">
+        </div>
+
+
+        <div>
+            <label for="lesseeAuthorizedPersonName">Lessee Authorized Person Name</label>
+            <input type="text" name="lesseeAuthorizedPersonName" id="lesseeAuthorizedPersonName" th:value="*{lesseeAuthorizedPersonName}">
+        </div>
+
+
+<div class="driver-section">
+    <h2 class="section-title">🚚 Enter Details of Driver</h2>
+
+    <table class="driver-table">
+        <tbody>
+            <tr>
+                <th><label for="vehicleNumber">Vehicle Number</label></th>
+                <td>
+                    <input type="text" name="vehicleNumber" id="vehicleNumber"
+                           th:value="*{vehicleNumber}" placeholder="Enter vehicle number">
+                </td>
+            </tr>
+
+            <tr>
+                <th><label for="driverName">Driver Name</label></th>
+                <td>
+                    <input type="text" name="driverName" id="driverName"
+                           th:value="*{driverName}" placeholder="Enter driver name">
+                </td>
+            </tr>
+
+            <tr>
+                <th><label for="driverPhoneNumber">Driver Phone Number</label></th>
+                <td>
+                    <input type="tel" name="driverPhoneNumber" id="driverPhoneNumber"
+                           th:value="*{driverPhoneNumber}"
+                           pattern="[0-9]{10}" maxlength="10"
+                           inputmode="numeric"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+                           placeholder="10-digit mobile number" required>
+                </td>
+            </tr>
+
+            <tr>
+                <th><label for="driverLicenseNumber">Driver License Number</label></th>
+                <td>
+                    <input type="text" name="driverLicenseNumber" id="driverLicenseNumber"
+                           th:value="*{driverLicenseNumber}" placeholder="Enter license number">
+                </td>
+            </tr>
+
+            <tr>
+                <th><label for="via">Via</label></th>
+                <td>
+                    <input type="text" name="via" id="via"
+                           th:value="*{via}" placeholder="Enter route / via">
+                </td>
+            </tr>
+
+            <tr>
+                <th><label for="destinationAddress">Destination Address</label></th>
+                <td>
+                    <input type="text" name="destinationAddress" id="destinationAddress"
+                           th:value="*{destinationAddress}" placeholder="Enter destination">
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td>
+                    <select th:field="*{iden}" id="iden">
+    <option value="0">Default</option>
+    <option value="1">Vannivelampatti</option>
+    <option value="2">Test</option>
+</select>
+                    </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+
+
+    </div>
+
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

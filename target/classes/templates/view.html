@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><title>Dispatch Record</title>
+  <style>
+    body{font-family:sans-serif;max-width:700px;margin:24px auto;padding:0 12px}
+    td,th{border:1px solid #ccc;padding:4px 8px;text-align:left} table{border-collapse:collapse;width:100%}
+    .warn{border:2px solid #b00;color:#b00;padding:8px;font-weight:bold}
+  </style>
+</head>
+<body>
+  <p class="warn">INTERNAL RECORD ONLY. NOT A TRANSIT PASS OR GOVERNMENT DOCUMENT.</p>
+  <a th:href="@{/records/{id}/pdf(id=${record.id})}"
+     target="_blank">
+    Generate PDF / Print
+  </a>
+  <h2 th:text="'Record #' + ${record.id}"></h2>
+  <img th:src="@{/records/{id}/qr.png(id=${record.id})}" alt="Internal reference QR">
+  <table th:object="${record}">
+    <tr th:each="f : ${fields}">
+      <th th:text="${f}"></th>
+      <td th:text="*{__${f}__}"></td>
+    </tr>
+  </table>
+  <p><a th:href="@{/}">New entry</a></p>
+</body>
+</html>

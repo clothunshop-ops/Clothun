@@ -1,0 +1,24 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="report_sheet" language="java" dpi="72" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2244f2b1-e30a-4fab-b919-566e53352ea0">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="datas"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<query language="JSON"><![CDATA[]]></query>
+	<background splitType="Stretch"/>
+	<title height="152" splitType="Stretch">
+		<element kind="image" uuid="f9bcb1b1-f4a7-481c-ba26-6b83ee5356f8" x="220" y="-5" width="100" height="100">
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg.svg"]]></expression>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader splitType="Stretch"/>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter splitType="Stretch"/>
+	<pageFooter splitType="Stretch"/>
+	<summary height="802" splitType="Stretch">
+		<element kind="image" uuid="736a28c7-ac46-4503-9b9a-22177b909f42" x="40" y="50" width="480" height="600" scaleImage="FillFrame">
+			<expression><![CDATA[$P{qrImage}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

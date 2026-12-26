@@ -1,0 +1,125 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="report_sheet_page2" language="java" dpi="72" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e7848cae-bfac-4b4f-a55a-5b3df2bba43b">
+	<dataset name="Dataset1" uuid="41d0d808-1160-4fc5-b454-2e4d1eacfc33">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="datas"/>
+		<query language="json"><![CDATA[dateTimeOfDispatch]]></query>
+		<field name="node" class="java.lang.String">
+			<description><![CDATA[.]]></description>
+			<property name="net.sf.jasperreports.json.field.expression" value="."/>
+		</field>
+		<group name="node">
+			<expression><![CDATA[$F{node}]]></expression>
+		</group>
+	</dataset>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<query language="sql"><![CDATA[]]></query>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="staticText" uuid="09708b81-e493-4693-a15d-95944cb22f46" x="-20" y="16" width="594" height="19" fontName="Arial Black" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[GOVERNMENT OF TAMIL NADU]]></text>
+		</element>
+		<element kind="staticText" uuid="4f472fc5-f0c3-42eb-9925-ff9f799e88e3" x="-20" y="31" width="594" height="30" fontName="Arial Black" fontSize="11.0" hTextAlign="Center">
+			<text><![CDATA[DEPARTMENT OF GEOLOGY AND MINING]]></text>
+		</element>
+		<element kind="staticText" uuid="72dd1b06-591d-4c53-846d-11ebb544b310" x="-20" y="44" width="599" height="30" fontName="Arial Black" hTextAlign="Center">
+			<text><![CDATA[O/o.DEPUTY DIRECTOR / ASSISTANT DIRECTOR]]></text>
+		</element>
+		<element kind="staticText" uuid="402de6c9-b8e3-4f56-a927-79ed7f7bbda7" x="239" y="58" width="100" height="30">
+			<text><![CDATA[(Original Slip)]]></text>
+		</element>
+		<element kind="image" uuid="c4ca229f-da67-49b0-8122-dbfe8865e3cf" x="30" y="28" width="49" height="49">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/mininglogo.png"]]></expression>
+		</element>
+		<element kind="image" uuid="552180a9-fb4a-48d2-8096-36ccd27f5208" x="470" y="25" width="49" height="49" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Middle" onErrorType="Blank">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA[$P{qrImage}]]></expression>
+		</element>
+	</title>
+	<pageFooter splitType="Stretch"/>
+	<summary height="634" splitType="Stretch">
+		<element kind="image" uuid="b2a4c5d6-e7f8-4901-a123-456789abcdef" x="183" y="18" width="203" height="210" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Top">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg_opacity.png"]]></expression>
+		</element>
+		<element kind="image" uuid="53ec61a7-8a10-4ac5-99e8-4cf7f009313b" x="180" y="391" width="203" height="210" scaleImage="FillFrame" hImageAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg_opacity.png"]]></expression>
+		</element>
+		<element kind="rectangle" uuid="96987241-1c99-4f44-9594-266e99787e9a" x="28" y="1" width="138" height="18" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="staticText" uuid="ce914b64-83d5-4c21-8b03-67261d56ac14" x="36" y="6" width="100" height="23" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Lessee Id :]]></text>
+		</element>
+		<element kind="rectangle" uuid="a8cf73fd-bdb3-4c5a-b679-a862f78e789d" x="166" y="1" width="120" height="18" backcolor="rgba(255, 255, 255, 0.0)">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="9e079e75-be1a-4954-b668-198133214e7b" x="175" y="6" width="100" height="23" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Minecode :]]></text>
+		</element>
+		<element kind="rectangle" uuid="eead172d-2522-46fb-a96a-60e5c968ef3f" x="286" y="1" width="140" height="18" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="staticText" uuid="716402fe-df6c-4c2a-8106-76c1d74e84d4" x="293" y="6" width="100" height="23" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Lesse Area Details ]]></text>
+		</element>
+		<element kind="rectangle" uuid="545bb18e-af43-48d2-b374-b7a8cf99daa3" x="424" y="1" width="120" height="18"/>
+		<element kind="staticText" uuid="c0416e49-6567-4b75-a95d-8813ef845cd2" x="433" y="6" width="100" height="23">
+			<text><![CDATA[]]></text>
+		</element>
+		<element kind="rectangle" uuid="d6b8839a-cd02-4cbe-97a7-a23b25d18d80" x="28" y="19" width="138" height="18" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="staticText" uuid="ce9ce025-0ab6-41f8-968c-646be295aff9" x="36" y="22" width="139" height="15" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Lessee Name and Address:]]></text>
+		</element>
+		<element kind="rectangle" uuid="896c734f-1989-45fe-8cf6-39713da01504" x="166" y="19" width="120" height="18" backcolor="rgba(255, 255, 255, 0.0)">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="c7ef3fc7-422e-4e31-b58e-735ec3f721c7" x="173" y="22" width="100" height="15" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[]]></text>
+		</element>
+		<element kind="rectangle" uuid="b0adba03-6a21-47e3-b04d-6f9f306b2d23" x="286" y="19" width="140" height="18" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="staticText" uuid="7bdf0de0-eb4c-47e8-ba97-b3dacf2b3359" x="293" y="20" width="100" height="17" backcolor="rgba(255, 255, 255, 0.0)">
+			<text><![CDATA[District Name :]]></text>
+		</element>
+		<element kind="rectangle" uuid="6403cdce-e379-4c5a-950e-d8f85351ab28" x="424" y="19" width="120" height="18"/>
+		<element kind="staticText" uuid="098b9faf-1376-4fc9-8a6b-d448c47c2370" x="431" y="22" width="100" height="15">
+			<text><![CDATA[]]></text>
+		</element>
+		<element kind="rectangle" uuid="6d6e5194-224a-4890-9886-0d1d54299ad6" x="28" y="37" width="258" height="92" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="rectangle" uuid="516f14aa-3f6d-4e75-a5b9-e870b7f8f705" x="286" y="37" width="138" height="92" backcolor="rgba(255, 255, 255, 0.0)">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="cccc4c71-e600-41d6-ae24-1a0b6643f9fd" x="424" y="37" width="120" height="92"/>
+		<element kind="line" uuid="4fabc45f-01f2-4048-bc41-dc93438bd183" x="286" y="50" width="258" height="1">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="line" uuid="e8ed2450-6a74-4d37-8533-1e883bfc1d1e" x="286" y="64" width="258" height="1">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="5806d209-228a-4461-bb11-04c246ce8274" x="293" y="37" width="100" height="17" backcolor="rgba(255, 255, 255, 0.0)">
+			<text><![CDATA[Taluk Name :]]></text>
+		</element>
+		<element kind="staticText" uuid="babdf5fd-5c5a-4ea6-b748-c9a9136f783d" x="293" y="51" width="100" height="14" backcolor="rgba(255, 255, 255, 0.0)">
+			<text><![CDATA[Village :]]></text>
+		</element>
+		<element kind="staticText" uuid="6d863fe4-7314-4a4a-9f7a-74afa1c770f9" x="293" y="67" width="100" height="20" backcolor="rgba(255, 255, 255, 0.0)">
+			<text><![CDATA[SF.No/Extent :]]></text>
+		</element>
+		<element kind="rectangle" uuid="8c3ef25f-b80d-4cbb-affa-b20c1356b768" x="28" y="129" width="138" height="18" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="staticText" uuid="157dba47-599d-4b79-a1f2-696996498f6c" x="36" y="134" width="100" height="23" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Lessee Id :]]></text>
+		</element>
+		<element kind="rectangle" uuid="6e935a64-ceeb-4cd4-9163-ad4fa4749d9b" x="166" y="129" width="120" height="18" backcolor="rgba(255, 255, 255, 0.0)">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="f1eb365e-4542-4dcc-9dca-9554c537307e" x="175" y="134" width="100" height="23" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Minecode :]]></text>
+		</element>
+		<element kind="rectangle" uuid="580a0b0f-5390-4b42-8612-4196657a55bd" x="286" y="129" width="140" height="18" backcolor="rgba(255, 255, 255, 0.0)"/>
+		<element kind="staticText" uuid="9701eb44-59b1-4139-b401-83f4d601d3b1" x="293" y="134" width="100" height="23" backcolor="rgba(255, 255, 255, 0.0)" fontSize="9.0">
+			<text><![CDATA[Lesse Area Details ]]></text>
+		</element>
+		<element kind="rectangle" uuid="2a5fa6cd-7c62-4920-b44e-9109de54ca4b" x="424" y="129" width="120" height="18"/>
+		<element kind="staticText" uuid="124befba-294b-450e-96f6-ec97e913330c" x="433" y="134" width="100" height="23">
+			<text><![CDATA[]]></text>
+		</element>
+	</summary>
+</jasperReport>

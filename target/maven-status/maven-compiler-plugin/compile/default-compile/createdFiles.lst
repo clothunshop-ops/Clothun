@@ -1,0 +1,9 @@
+com/example/dispatch/PdfController.class
+com/example/dispatch/DispatchApplication.class
+com/example/dispatch/DispatchController.class
+com/example/dispatch/QRService.class
+com/example/dispatch/DispatchRepository.class
+com/example/dispatch/PdfService.class
+com/example/dispatch/JasperService.class
+com/example/dispatch/PdfService$1.class
+com/example/dispatch/DispatchRecord.class

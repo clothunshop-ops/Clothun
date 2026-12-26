@@ -1,0 +1,180 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="report_sheet" language="java" columnCount="1" dpi="72" pageWidth="595" pageHeight="842" orientation="Landscape" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2244f2b1-e30a-4fab-b919-566e53352ea0">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="datas"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<query language="JSON"><![CDATA[]]></query>
+	<field name="hsnCode" class="java.lang.String">
+		<description><![CDATA[hsnCode]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="hsnCode"/>
+	</field>
+	<field name="dateTimeOfDispatch" class="java.lang.String">
+		<description><![CDATA[dateTimeOfDispatch]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="dateTimeOfDispatch"/>
+	</field>
+	<field name="leaseId" class="java.lang.String">
+		<description><![CDATA[leaseId]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="leaseId"/>
+	</field>
+	<field name="mineCode" class="java.lang.String">
+		<description><![CDATA[mineCode]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="mineCode"/>
+	</field>
+	<field name="leaseNameAndAddress" class="java.lang.String">
+		<description><![CDATA[leaseNameAndAddress]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="leaseNameAndAddress"/>
+	</field>
+	<field name="districtName" class="java.lang.String">
+		<description><![CDATA[districtName]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="districtName"/>
+	</field>
+	<field name="headOfficeAddress" class="java.lang.String">
+		<description><![CDATA[headOfficeAddress]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="headOfficeAddress"/>
+	</field>
+	<field name="talukName" class="java.lang.String">
+		<description><![CDATA[talukName]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="talukName"/>
+	</field>
+	<field name="branchOfficeAddress" class="java.lang.String">
+		<description><![CDATA[branchOfficeAddress]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="branchOfficeAddress"/>
+	</field>
+	<field name="village" class="java.lang.String">
+		<description><![CDATA[village]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="village"/>
+	</field>
+	<field name="surveyNumber" class="java.lang.String">
+		<description><![CDATA[surveyNumber]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="surveyNumber"/>
+	</field>
+	<field name="extent" class="java.lang.String">
+		<description><![CDATA[extent]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="extent"/>
+	</field>
+	<field name="mineralName" class="java.lang.String">
+		<description><![CDATA[mineralName]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="mineralName"/>
+	</field>
+	<field name="bulkPermitNumber" class="java.lang.String">
+		<description><![CDATA[bulkPermitNumber]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="bulkPermitNumber"/>
+	</field>
+	<field name="classification" class="java.lang.String">
+		<description><![CDATA[classification]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="classification"/>
+	</field>
+	<field name="orderReference" class="java.lang.String">
+		<description><![CDATA[orderReference]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="orderReference"/>
+	</field>
+	<field name="leasePeriod" class="java.lang.String">
+		<description><![CDATA[leasePeriod]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="leasePeriod"/>
+	</field>
+	<field name="dispatchSlipNumber" class="java.lang.String">
+		<description><![CDATA[dispatchSlipNumber]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="dispatchSlipNumber"/>
+	</field>
+	<field name="withinTamilNadu" class="java.lang.String">
+		<description><![CDATA[withinTamilNadu]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="withinTamilNadu"/>
+	</field>
+	<field name="deliveredTo" class="java.lang.String">
+		<description><![CDATA[deliveredTo]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="deliveredTo"/>
+	</field>
+	<field name="vehicleNumber" class="java.lang.String">
+		<description><![CDATA[vehicleNumber]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="vehicleNumber"/>
+	</field>
+	<field name="vehicleType" class="java.lang.String">
+		<description><![CDATA[vehicleType]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="vehicleType"/>
+	</field>
+	<field name="destinationAddress" class="java.lang.String">
+		<description><![CDATA[destinationAddress]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="destinationAddress"/>
+	</field>
+	<field name="totalDistanceInKms" class="java.lang.String">
+		<description><![CDATA[totalDistanceInKms]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="totalDistanceInKms"/>
+	</field>
+	<field name="travellingDate" class="java.lang.String">
+		<description><![CDATA[travellingDate]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="travellingDate"/>
+	</field>
+	<field name="requiredTime" class="java.lang.String">
+		<description><![CDATA[requiredTime]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="requiredTime"/>
+	</field>
+	<field name="quantityInMT" class="java.lang.String">
+		<description><![CDATA[quantityInMT]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="quantityInMT"/>
+	</field>
+	<field name="driverName" class="java.lang.String">
+		<description><![CDATA[driverName]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="driverName"/>
+	</field>
+	<field name="via" class="java.lang.String">
+		<description><![CDATA[via]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="via"/>
+	</field>
+	<field name="driverLicenseNumber" class="java.lang.String">
+		<description><![CDATA[driverLicenseNumber]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="driverLicenseNumber"/>
+	</field>
+	<field name="driverPhoneNumber" class="java.lang.String">
+		<description><![CDATA[driverPhoneNumber]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="driverPhoneNumber"/>
+	</field>
+	<field name="lesseeAuthorizedPersonName" class="java.lang.String">
+		<description><![CDATA[lesseeAuthorizedPersonName]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="lesseeAuthorizedPersonName"/>
+	</field>
+	<field name="driverSignature" class="java.lang.String">
+		<description><![CDATA[driverSignature]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="driverSignature"/>
+	</field>
+	<field name="authorizedPersonSignature" class="java.lang.String">
+		<description><![CDATA[authorizedPersonSignature]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="authorizedPersonSignature"/>
+	</field>
+	<field name="assistantDirectorSignature" class="java.lang.String">
+		<description><![CDATA[assistantDirectorSignature]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="assistantDirectorSignature"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="161" splitType="Stretch">
+		<element kind="image" uuid="f9bcb1b1-f4a7-481c-ba26-6b83ee5356f8" x="220" y="8" width="100" height="92" hImageAlign="Center" vImageAlign="Middle">
+			<expression><![CDATA["/Users/sakthii/Downloads/Seal_of_Tamil_Nadu.svg.svg"]]></expression>
+		</element>
+		<element kind="image" uuid="ea5f07c3-288d-4865-84be-2ad24f4666ab" x="50" y="106" width="40" height="41">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<expression><![CDATA["/Users/sakthii/Downloads/mininglogo.png"]]></expression>
+		</element>
+		<element kind="textField" uuid="ba71eb76-2163-4d58-b963-ed2775e3533f" x="150" y="110" width="300" height="37" fontSize="26.0" bold="true" hTextAlign="Center">
+			<expression><![CDATA[$F{dispatchSlipNumber}]]></expression>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader splitType="Stretch"/>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter splitType="Stretch"/>
+	<pageFooter splitType="Stretch"/>
+	<summary height="594" splitType="Stretch">
+		<element kind="image" uuid="736a28c7-ac46-4503-9b9a-22177b909f42" x="0" y="50" width="560" height="520" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Middle" onErrorType="Blank">
+			<expression><![CDATA[$P{qrImage}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Route Preview</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #456a9f;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .map {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .legend {
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .start {
+            color: green;
+            font-weight: bold;
+        }
+
+        .end {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>SELECTED ROUTE</h2>
+
+    <div class="description">
+        <span th:text="${from}"></span>
+        |
+        <span th:text="${to}"></span>
+    </div>
+
+    <img class="map"
+         th:src="${mapImage}"
+         alt="Generated Route Map">
+
+    <div class="legend">
+        <span class="start">S</span> Start (mine)
+        &nbsp;&nbsp;
+        <span class="end">E</span> End (destination)
+    </div>
+
+</div>
+
+</body>
+</html>
